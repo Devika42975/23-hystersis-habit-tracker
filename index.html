@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Habit Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>✨ Habit Tracker</h1>
+                <p class="subtitle">Build better habits, one day at a time</p>
+            </div>
+        </header>
+
+        <!-- Add Habit Section -->
+        <section class="add-habit-section card">
+            <h2>Add New Habit</h2>
+            <form id="habitForm" class="habit-form">
+                <div class="form-group">
+                    <input 
+                        type="text" 
+                        id="habitName" 
+                        class="form-input" 
+                        placeholder="Enter habit name (e.g., Exercise, Read, Meditate)"
+                        required
+                        autocomplete="off"
+                    >
+                </div>
+                <div class="form-group">
+                    <select id="habitColor" class="form-select">
+                        <option value="#6366f1">Blue</option>
+                        <option value="#10b981">Green</option>
+                        <option value="#f59e0b">Orange</option>
+                        <option value="#ef4444">Red</option>
+                        <option value="#8b5cf6">Purple</option>
+                        <option value="#ec4899">Pink</option>
+                        <option value="#06b6d4">Cyan</option>
+                        <option value="#f97316">Amber</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    <span>➕</span>
+                    <span>Add Habit</span>
+                </button>
+            </form>
+        </section>
+
+        <!-- Habits List -->
+        <section class="habits-section card">
+            <div class="section-header">
+                <h2>My Habits</h2>
+                <div class="view-toggle">
+                    <button class="view-btn active" data-view="month">Month</button>
+                    <button class="view-btn" data-view="year">Year</button>
+                </div>
+            </div>
+            <div id="habitsList" class="habits-list">
+                <div class="empty-state">
+                    <div class="empty-icon">📋</div>
+                    <p class="empty-message">No habits yet</p>
+                    <p class="empty-hint">Add your first habit to get started!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Calendar Heatmap -->
+        <section class="calendar-section card">
+            <div class="section-header">
+                <h2>Habit Heatmap</h2>
+                <div class="heatmap-legend">
+                    <span class="legend-label">Less</span>
+                    <div class="legend-colors">
+                        <div class="legend-box" style="background: #ebedf0;"></div>
+                        <div class="legend-box" style="background: #c6e48b;"></div>
+                        <div class="legend-box" style="background: #7bc96f;"></div>
+                        <div class="legend-box" style="background: #239a3b;"></div>
+                        <div class="legend-box" style="background: #196127;"></div>
+                    </div>
+                    <span class="legend-label">More</span>
+                </div>
+            </div>
+            <div id="calendarHeatmap" class="calendar-heatmap"></div>
+        </section>
+
+        <!-- Analytics Section -->
+        <section class="analytics-section card">
+            <h2>Progress Analytics</h2>
+            <div id="analyticsContainer" class="analytics-container">
+                <div class="empty-state">
+                    <div class="empty-icon">📊</div>
+                    <p class="empty-message">No data yet</p>
+                    <p class="empty-hint">Complete habits to see your analytics</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Edit Habit Modal -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Edit Habit</h3>
+                <button class="modal-close" id="closeModal">&times;</button>
+            </div>
+            <form id="editForm" class="habit-form">
+                <div class="form-group">
+                    <input 
+                        type="text" 
+                        id="editHabitName" 
+                        class="form-input" 
+                        placeholder="Habit name"
+                        required
+                    >
+                </div>
+                <div class="form-group">
+                    <select id="editHabitColor" class="form-select"></select>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelEdit">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                    <button type="button" class="btn btn-danger" id="deleteHabit">Delete Habit</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
